@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-background text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container; }
+}
+
+@layer components {
+  /* Material Symbols */
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    font-size: 24px;
+    line-height: 1;
+    display: inline-block;
+  }
+
+  /* Glass nav */
+  .glass-nav {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Editorial asymmetry offset */
+  .editorial-offset {
+    margin-left: clamp(1rem, 5vw, 4rem);
+  }
+
+  /* Primary CTA button */
+  .btn-primary {
+    @apply bg-primary text-on-primary px-10 py-4 font-label text-xs uppercase tracking-widest 
+           hover:bg-primary-container transition-all duration-450 ease-in-out inline-flex items-center gap-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Ghost/outline button */
+  .btn-ghost {
+    @apply font-label text-xs uppercase tracking-widest border-b border-primary/20 pb-0.5
+           hover:border-primary transition-all duration-300 inline-flex items-center gap-2;
+  }
+
+  /* Tertiary text link (gold underline on hover) */
+  .btn-tertiary {
+    @apply font-label text-xs uppercase tracking-widest text-primary
+           underline decoration-warm-gold underline-offset-4
+           hover:decoration-2 transition-all duration-300;
+  }
+
+  /* Input — bottom border only (Stitch spec) */
+  .input-underline {
+    @apply bg-surface-container-low border-0 border-b border-outline-variant/40
+           px-0 py-3 text-sm font-label text-on-surface w-full
+           focus:outline-none focus:border-primary focus:ring-0
+           placeholder:text-on-surface-variant/50 transition-colors duration-300;
+  }
+
+  /* Standard box input for checkout form */
+  .input-field {
+    @apply bg-surface-container-low border-b border-outline-variant/50
+           px-3 py-3 text-sm font-body text-on-surface w-full
+           focus:outline-none focus:border-primary
+           placeholder:text-on-surface-variant/40 transition-colors duration-300;
+  }
+
+  /* Section tag / eyebrow label */
+  .eyebrow {
+    @apply font-label text-xs uppercase tracking-[0.3em] text-on-surface-variant/70;
+  }
+
+  /* Product card image container */
+  .product-img-wrap {
+    @apply bg-surface p-6 overflow-hidden;
+  }
+
+  /* Status chips */
+  .chip-pending    { @apply bg-amber-50 text-amber-800 font-label text-xs uppercase tracking-wider px-3 py-1; }
+  .chip-processing { @apply bg-blue-50 text-blue-800 font-label text-xs uppercase tracking-wider px-3 py-1; }
+  .chip-shipped    { @apply bg-purple-50 text-purple-800 font-label text-xs uppercase tracking-wider px-3 py-1; }
+  .chip-delivered  { @apply bg-emerald-50 text-emerald-800 font-label text-xs uppercase tracking-wider px-3 py-1; }
+  .chip-cancelled  { @apply bg-red-50 text-red-800 font-label text-xs uppercase tracking-wider px-3 py-1; }
+
+  /* Page entrance */
+  .page-enter { animation: fadeUp 0.4s ease forwards; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Admin sidebar link */
+  .admin-nav-link {
+    @apply flex items-center gap-3 px-4 py-3 text-sm font-label text-on-primary-container/70
+           hover:text-on-primary hover:bg-primary-container/60 transition-all duration-200;
+  }
+  .admin-nav-link.active {
+    @apply text-on-primary bg-primary-container;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #f8f3eb; }
+::-webkit-scrollbar-thumb { background: #c1c8c3; border-radius: 2px; }
