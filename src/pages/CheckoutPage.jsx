@@ -122,7 +122,7 @@ const navigate = useNavigate();
                   <F label="Full Name *"><input required value={form.name} onChange={e=>sf('name',e.target.value)} placeholder="Chidi Okafor" className="input-field" /></F>
                   <F label="Phone Number *"><input required value={form.phone} onChange={e=>sf('phone',e.target.value)} placeholder="+234 800 000 0000" className="input-field" /></F>
                   <div className="sm:col-span-2">
-                    <F label="Email Address *"><input type="email" required value={form.email} onChange={e=>sf('email',e.target.value)} placeholder="chidi@example.com" className="input-field" /></F>
+                    <F label="Email Address *"><input type="email" required value={form.email} onChange={e=>sf('email',e.target.value)} placeholder="chidimail@example.com" className="input-field" /></F>
                   </div>
                 </div>
               </section>
