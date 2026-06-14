@@ -21,31 +21,26 @@ export function OrderConfirmationPage() {
     const reference = searchParams.get('reference') || searchParams.get('trxref');
     if (!reference) return;
 
-    const verifyAndCreateOrder = async () => {
+    const verifyAndRecoverOrder = async () => {
       try {
         setLoading(true);
         const verify = await paymentAPI.verify(reference);
         if (verify.data.data?.status !== 'success') throw new Error('Payment not verified');
         
-        const pendingStr = sessionStorage.getItem('pendingOrder');
-        if (!pendingStr) throw new Error('No pending order details found. Check your profile or contact support.');
-        
-        const pending = JSON.parse(pendingStr);
-        const res = await ordersAPI.create({...pending, paymentReference: reference});
+        const res = await api.get(`/orders/recover/${reference}`);
         
         clearCart();
-        sessionStorage.removeItem('pendingOrder');
         
-        setOrder(res.data.order);
-        navigate('/order-confirmation', { replace: true, state: { order: res.data.order } });
+        setOrder(res.data);
+        navigate('/order-confirmation', { replace: true, state: { order: res.data } });
       } catch (err) {
-        toast.error(err.message || 'Order generation failed');
+        toast.error(err.message || 'Order recovery failed');
       } finally {
         setLoading(false);
       }
     };
     
-    verifyAndCreateOrder();
+    verifyAndRecoverOrder();
   }, [order, searchParams, navigate, clearCart]);
 
   if (loading) return (
